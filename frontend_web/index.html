@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NhaXanh365 - Đồ gia dụng gia đình | Mua sắm uy tín</title>
+  <meta name="description" content="NhaXanh365 - Cửa hàng đồ gia dụng gia đình chính hãng: nồi cơm điện, quạt, máy lọc nước, tủ lạnh, máy giặt. Giao hàng nhanh, thanh toán COD hoặc chuyển khoản." />
+  <meta name="keywords" content="đồ gia dụng, nồi cơm điện, quạt điện, máy lọc nước, NhaXanh365" />
+  <link rel="canonical" href="https://nhaxanh365.com/" />
+  <link rel="shortcut icon" href="assets/images/icon nha xanh.png" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="brand">NhaXanh365</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+        <a href="gioithieu.html"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
+        <a href="giohang.html" class="cart-link">
+          <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+          <span id="cart-badge" class="cart-badge">0</span>
+        </a>
+        <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+        <a href="lienhe.html"><i class="fa-solid fa-phone"></i> Liên hệ</a>
+        <span id="user-info"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-slider" id="banner-slider">
+      <div class="banner-slide active">
+        <img src="assets/images/ảnh banner 1.jpg" alt="Banner 1">
+        <div class="banner-overlay">
+          <div class="banner-content">
+            <h1>Đồ gia dụng cho mọi nhà</h1>
+            <p>Mua sắm tiện nghi – Sống xanh cùng NhaXanh365</p>
+            <a href="#product-list" class="btn">Mua ngay</a>
+          </div>
+        </div>
+      </div>
+      <div class="banner-slide">
+        <img src="assets/images/ảnh banner 2.jpg" alt="Banner 2">
+        <div class="banner-overlay">
+          <div class="banner-content">
+            <h1>Đồ gia dụng cho mọi nhà</h1>
+            <p>Mua sắm tiện nghi – Sống xanh cùng NhaXanh365</p>
+            <a href="#product-list" class="btn">Mua ngay</a>
+          </div>
+        </div>
+      </div>
+      <div class="banner-slide">
+        <img src="assets/images/ảnh banner3.jpg" alt="Banner 3">
+        <div class="banner-overlay">
+          <div class="banner-content">
+            <h1>Đồ gia dụng cho mọi nhà</h1>
+            <p>Mua sắm tiện nghi – Sống xanh cùng NhaXanh365</p>
+            <a href="#product-list" class="btn">Mua ngay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation dots -->
+    <div class="banner-dots">
+      <span class="dot active" data-slide="0"></span>
+      <span class="dot" data-slide="1"></span>
+      <span class="dot" data-slide="2"></span>
+    </div>
+  </section>
+
+  <!-- DANH MỤC -->
+  <section class="category">
+    <h2>Danh mục sản phẩm</h2>
+    <div class="category-list">
+      <div class="category-item">
+        <img src="assets/images/noi com dien.webp" alt="Nồi cơm điện">
+        <p>Nồi cơm điện</p>
+      </div>
+      <div class="category-item">
+        <img src="assets/images/quat.webp" alt="Quạt điện">
+        <p>Quạt điện</p>
+      </div>
+      <div class="category-item">
+        <img src="assets/images/may-loc-nuoc-kangaroo-kg11a16.jpg" alt="Máy lọc nước">
+        <p>Máy lọc nước</p>
+      </div>
+      <div class="category-item">
+        <img src="assets/images/may hut bui.jpg" alt="Máy hút bụi">
+        <p>Máy hút bụi</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÌM KIẾM -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm...">
+        <button id="search-btn" class="btn-search">Tìm kiếm</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SẢN PHẨM -->
+  <section class="products">
+    <div class="products-header">
+      <button id="view-all-btn" class="btn-view-all" style="display: none;">
+        <i class="fa-solid fa-list"></i> Xem Tất Cả
+      </button>
+      <h2 id="products-title">Sản phẩm nổi bật</h2>
+    </div>
+    <div class="product-list" id="product-list"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+  </footer>
+
+  <!-- NÚT XEM TẤT CẢ SẢN PHẨM (FLOATING BUTTON) -->
+  <a href="tatcasanpham.html" class="floating-btn">
+    <i class="fa-solid fa-list"></i>
+    <span>Xem tất cả</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/banner.js?v=3.0"></script>
+  <script src="assets/js/main.js?v=3.0"></script>
+</body>
+</html>
+
+
+

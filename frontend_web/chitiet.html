@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm - NhaXanh365 | Đồ gia dụng gia đình</title>
+  <meta name="description" content="Xem chi tiết sản phẩm đồ gia dụng tại NhaXanh365. Đánh giá, bình luận và mua hàng trực tuyến." />
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="logo">
+      <i class="fa-solid fa-leaf"></i>
+      <span class="brand">NhaXanh365</span>
+    </div>
+    <nav class="menu">
+      <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+      <a href="giohang.html" class="cart-link">
+        <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+        <span id="cart-badge" class="cart-badge">0</span>
+      </a>
+      <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+      <span id="user-info"></span>
+    </nav>
+  </div>
+</header>
+
+<section class="product-detail">
+  <div class="container">
+    <div class="detail-box">
+      <div class="detail-img">
+        <img id="product-image" src="assets/images/noi com dien.webp" alt="Sản phẩm">
+      </div>
+      <div class="detail-info">
+        <h2 id="product-name">Đang tải...</h2>
+        <p id="product-price" class="price" data-price="0">0 đ</p>
+        <p id="product-desc">Đang tải mô tả...</p>
+        <div class="actions">
+          <button class="btn add-cart"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ hàng</button>
+          <button class="btn buy-now">Mua ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="product-reviews" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+  <h3><i class="fa-solid fa-star"></i> Đánh giá & Bình luận</h3>
+  <div id="reviews-summary" style="margin-bottom: 20px;"></div>
+  <div id="reviews-list"></div>
+  <div id="review-form-box" style="margin-top: 24px; padding: 20px; background: #f8f9fa; border-radius: 12px;"></div>
+</section>
+
+<section class="related-products">
+  <h3>Sản phẩm tương tự</h3>
+  <div class="product-list" id="related-list"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+</footer>
+
+<script src="assets/js/api.js?v=3.0"></script>
+<script src="assets/js/detail.js?v=3.0"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,46 @@
+# Build / .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.cache
+*.dll
+*.pdb
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.rsuser
+*.DotSettings.user
+
+# User secrets & local config (chứa mật khẩu)
+**/appsettings.Development.json
+**/appsettings.*.local.json
+**/secrets.json
+
+# Node (nếu sau này có)
+node_modules/
+npm-debug.log*
+dist/
+.env
+.env.local
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Uploads người dùng (minh chứng CK, v.v.) — không đưa lên Git
+NhaXanh365_BackEnd/wwwroot/uploads/
+
+# Misc
+*.log
+*.tmp
+~$*

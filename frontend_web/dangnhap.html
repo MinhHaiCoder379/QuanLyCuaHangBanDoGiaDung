@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - NhaXanh365</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="brand">NhaXanh365</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+        <a href="dangky.html"><i class="fa-solid fa-user-plus"></i> Đăng ký</a>
+        <a href="gioithieu.html"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Đăng nhập</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Mật khẩu" required>
+          <button type="button" class="btn-toggle-password" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="forgot-link"><a href="#" id="linkForgotPassword">Quên mật khẩu?</a></p>
+        <button type="submit" class="btn">Đăng nhập</button>
+        <p class="switch">Chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a></p>
+      </form>
+    </div>
+    <!-- Form quên mật khẩu (ẩn mặc định) -->
+    <div class="auth-box forgot-box" id="forgotPasswordBox" style="display: none;">
+      <h2>Quên mật khẩu</h2>
+      <p class="forgot-desc">Nhập email hoặc số điện thoại đã đăng ký. Chúng tôi sẽ gửi mã kích hoạt qua Email hoặc SMS để bạn đặt lại mật khẩu.</p>
+      <form id="forgotForm">
+        <input type="text" id="forgotEmailOrPhone" placeholder="Email hoặc số điện thoại" required>
+        <div class="channel-choices">
+          <label><input type="radio" name="channel" value="email" checked> Gửi qua Email</label>
+          <label><input type="radio" name="channel" value="sms"> Gửi qua SMS</label>
+        </div>
+        <button type="submit" class="btn">Gửi mã kích hoạt</button>
+        <p class="switch"><a href="#" id="backToLogin">Quay lại đăng nhập</a></p>
+      </form>
+      <div id="forgotResult" class="forgot-result" style="display: none;"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/login.js?v=3.0"></script>
+</body>
+</html>
+
+
+

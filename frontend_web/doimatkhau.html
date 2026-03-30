@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đổi mật khẩu - NhaXanh365</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="brand">NhaXanh365</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+        <a href="dangnhap.html"><i class="fa-solid fa-sign-in-alt"></i> Đăng nhập</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Đổi mật khẩu</h2>
+      <p class="forgot-desc" style="font-size:13px;color:#555;margin-bottom:15px;text-align:center">Bạn đang dùng mật khẩu tạm. Vui lòng đặt mật khẩu mới để tiếp tục sử dụng tài khoản.</p>
+      <form id="changePasswordForm">
+        <div class="password-wrap">
+          <input type="password" id="newPassword" placeholder="Mật khẩu mới" required minlength="6">
+          <button type="button" class="btn-toggle-password" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="password-wrap">
+          <input type="password" id="confirmPassword" placeholder="Xác nhận mật khẩu mới" required minlength="6">
+          <button type="button" class="btn-toggle-password" aria-label="Hiện/ẩn mật khẩu" title="Hiện/ẩn mật khẩu">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button type="submit" class="btn">Đổi mật khẩu</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/doimatkhau.js?v=1.0"></script>
+</body>
+</html>

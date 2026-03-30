@@ -1,0 +1,6 @@
+@NhaXanh365_BackEnd_HostAddress = http://localhost:5108
+
+GET {{NhaXanh365_BackEnd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

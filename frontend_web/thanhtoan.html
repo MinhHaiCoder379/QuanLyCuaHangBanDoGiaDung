@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - NhaXanh365</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="brand">NhaXanh365</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+        <a href="giohang.html"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng</a>
+        <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+        <span id="user-info"></span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="checkout-section">
+    <div class="container">
+      <h2>💳 Thanh toán</h2>
+      
+      <div class="checkout-content">
+        <div class="checkout-form">
+          <h3>Thông tin giao hàng</h3>
+          <form id="checkoutForm">
+            <input type="text" id="fullname" placeholder="Họ và tên" required>
+            <input type="tel" id="phone" placeholder="Số điện thoại" required pattern="[0-9]{10,11}">
+            <textarea id="address" placeholder="Địa chỉ giao hàng" rows="3" required></textarea>
+            <select id="payment-method" required>
+              <option value="">Chọn phương thức thanh toán</option>
+              <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+              <option value="bank">Chuyển khoản ngân hàng</option>
+            </select>
+            
+            <!-- Phần hiển thị QR code và nội dung chuyển khoản -->
+            <div id="bank-transfer-info" style="display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 2px solid #28a745;">
+              <h4 style="color: #28a745; margin-bottom: 15px;">
+                <i class="fa-solid fa-qrcode"></i> Thông tin chuyển khoản
+              </h4>
+              <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                  <div style="text-align: center; margin-bottom: 15px;">
+                    <img id="qr-code-image" src="assets/images/ảnh tài khoản ngân hàng.jpg" 
+                         alt="Mã QR chuyển khoản" 
+                         style="max-width: 250px; max-height: 250px; border: 2px solid #ddd; border-radius: 8px; padding: 10px; background: white;">
+                  </div>
+                  <p style="text-align: center; color: #666; font-size: 12px; margin-top: 10px;">
+                    Quét mã QR để chuyển khoản nhanh
+                  </p>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                  <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                    <h5 style="color: #28a745; margin-bottom: 10px;">Nội dung chuyển khoản:</h5>
+                    <div style="background: #f0f0f0; padding: 12px; border-radius: 5px; border: 1px solid #ddd; position: relative;">
+                      <code id="transfer-content" style="font-size: 14px; color: #333; word-break: break-all; display: block;"></code>
+                      <button type="button" id="copy-content-btn" 
+                              style="position: absolute; top: 8px; right: 8px; background: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                        <i class="fa-solid fa-copy"></i> Copy
+                      </button>
+                    </div>
+                  </div>
+                  <div style="background: #fff3cd; padding: 12px; border-radius: 5px; border-left: 4px solid #ffc107;">
+                    <p style="margin: 0; font-size: 13px; color: #856404;">
+                      <i class="fa-solid fa-info-circle"></i> 
+                      <strong>Lưu ý:</strong> Vui lòng chuyển khoản đúng số tiền và nội dung như trên. 
+                      Đơn hàng sẽ được xử lý sau khi nhận được thanh toán.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="order-summary">
+              <h3>Đơn hàng của bạn</h3>
+              <div id="order-items"></div>
+              <div class="promo-row" style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;">
+                <input type="text" id="promo-code" placeholder="Mã giảm giá" style="flex:1;min-width:120px;padding:8px 12px;">
+                <button type="button" id="apply-promo-btn" class="btn" style="background:#17a2b8;padding:8px 16px;">Áp dụng</button>
+              </div>
+              <div class="order-total">
+                <strong>Tạm tính: <span id="order-total-price">0 đ</span></strong>
+              </div>
+              <div id="discount-row" class="order-total" style="display:none;color:#28a745;">
+                <strong>Giảm giá: <span class="discount-value">0 đ</span></strong>
+              </div>
+              <div class="order-total" style="font-size:1.1em;">
+                <strong>Thanh toán: <span id="final-total-price">0 đ</span></strong>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn checkout-btn">Xác nhận đặt hàng</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+  </footer>
+
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/checkout.js?v=3.0"></script>
+</body>
+</html>
+
+
+
+

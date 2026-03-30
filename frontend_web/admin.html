@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Quản Trị - NhaXanh365</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <div class="admin-logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>NhaXanh365 - Trang Quản Trị</span>
+      </div>
+      <div class="admin-user-info">
+        <span id="admin-name">Quản trị viên</span>
+        <button onclick="logout()" class="btn-logout">
+          <i class="fa-solid fa-sign-out-alt"></i> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <div class="admin-container">
+    <aside class="admin-sidebar">
+      <nav class="admin-nav">
+        <div class="nav-section-title">Tổng quan</div>
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+        <div class="nav-section-title">Quản lý</div>
+        <a href="#" class="nav-item" data-tab="products">
+          <i class="fa-solid fa-box"></i>
+          <span>Quản lý Sản phẩm</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="orders">
+          <i class="fa-solid fa-shopping-cart"></i>
+          <span>Quản lý Đơn hàng</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="payments">
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Thanh toán chuyển khoản</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="users">
+          <i class="fa-solid fa-users"></i>
+          <span>Quản lý Tài khoản</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="feedbacks">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Quản lý Phản hồi</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="promotions">
+          <i class="fa-solid fa-tag"></i>
+          <span>Quản lý Mã giảm giá</span>
+        </a>
+        <div class="nav-section-title">Khác</div>
+        <a href="index.html" class="nav-item" target="_blank">
+          <i class="fa-solid fa-home"></i>
+          <span>Về Trang Chủ</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main class="admin-main">
+      <!-- Tab: Dashboard -->
+      <div id="tab-dashboard" class="admin-tab active">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-chart-line"></i> Dashboard - Báo cáo thống kê</h2>
+          <button type="button" class="btn-export-pdf" onclick="exportDashboardPdf()" title="Xuất báo cáo ra file PDF">
+            <i class="fa-solid fa-file-pdf"></i> Xuất báo cáo PDF
+          </button>
+        </div>
+        <div class="admin-content-wrapper">
+          <!-- Doanh thu theo kỳ: Tháng / Quý / Năm -->
+          <div class="dashboard-section">
+            <h3 class="dashboard-section-title"><i class="fa-solid fa-calendar-alt"></i> Doanh thu theo kỳ</h3>
+            <div id="dashboard-period-cards" class="dashboard-stats dashboard-period-cards"></div>
+          </div>
+          <!-- Biểu đồ -->
+          <div class="dashboard-section dashboard-charts-section">
+            <h3 class="dashboard-section-title"><i class="fa-solid fa-chart-bar"></i> Biểu đồ doanh thu</h3>
+            <div class="dashboard-charts-grid">
+              <div class="admin-table-card chart-card">
+                <h4>Doanh thu theo tháng (12 tháng gần nhất)</h4>
+                <div class="chart-wrap"><canvas id="chart-revenue-month"></canvas></div>
+              </div>
+              <div class="admin-table-card chart-card">
+                <h4>Doanh thu theo quý & năm</h4>
+                <div class="chart-wrap"><canvas id="chart-revenue-quarter-year"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <!-- Tổng quan -->
+          <div class="dashboard-section">
+            <h3 class="dashboard-section-title"><i class="fa-solid fa-chart-pie"></i> Tổng quan (tất cả thời gian)</h3>
+            <div id="dashboard-stats" class="dashboard-stats"></div>
+          </div>
+          <!-- Báo cáo theo tháng / quý / năm -->
+          <div class="dashboard-section">
+            <h3 class="dashboard-section-title"><i class="fa-solid fa-table"></i> Báo cáo chi tiết</h3>
+            <div class="dashboard-reports-grid">
+              <div class="admin-table-card">
+                <h4><i class="fa-solid fa-calendar-day"></i> Theo tháng (12 tháng gần nhất)</h4>
+                <div id="dashboard-report-month" class="dashboard-report-table"></div>
+              </div>
+              <div class="admin-table-card">
+                <h4><i class="fa-solid fa-calendar-week"></i> Theo quý (4 quý gần nhất)</h4>
+                <div id="dashboard-report-quarter" class="dashboard-report-table"></div>
+              </div>
+              <div class="admin-table-card">
+                <h4><i class="fa-solid fa-calendar"></i> Theo năm (5 năm gần nhất)</h4>
+                <div id="dashboard-report-year" class="dashboard-report-table"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Đơn hàng theo trạng thái -->
+          <div class="dashboard-section">
+            <h3 class="dashboard-section-title"><i class="fa-solid fa-tasks"></i> Đơn hàng theo trạng thái</h3>
+            <div id="dashboard-orders-by-status" class="dashboard-status-chips"></div>
+          </div>
+          <!-- Gần đây & Top SP -->
+          <div class="dashboard-grid">
+            <div class="admin-table-card">
+              <h3><i class="fa-solid fa-shopping-bag"></i> 10 đơn hàng gần nhất</h3>
+              <div id="dashboard-recent-orders"></div>
+            </div>
+            <div class="admin-table-card">
+              <h3><i class="fa-solid fa-fire"></i> Top 5 sản phẩm bán chạy</h3>
+              <div id="dashboard-top-products"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý Sản phẩm -->
+      <div id="tab-products" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-box"></i> Quản lý Sản phẩm</h2>
+          <button class="btn-add" onclick="showAddProductForm()">
+            <i class="fa-solid fa-plus"></i> Thêm sản phẩm mới
+          </button>
+        </div>
+
+        <div class="admin-content-wrapper">
+          <!-- Form thêm/sửa sản phẩm -->
+          <div class="admin-form-card" id="product-form-card" style="display: none;">
+            <h3 id="form-title">Thêm sản phẩm mới</h3>
+            <form id="addProductForm">
+              <input type="hidden" id="product-id" value="">
+              <div class="form-group">
+                <label>Tên sản phẩm *</label>
+                <input type="text" id="product-name" placeholder="Nhập tên sản phẩm" required>
+              </div>
+              <div class="form-group">
+                <label>Giá (VNĐ) *</label>
+                <input type="number" id="product-price" placeholder="Nhập giá sản phẩm" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Ảnh sản phẩm *</label>
+                <div class="image-upload-container">
+                  <div class="image-upload-box" id="image-upload-box">
+                    <input type="file" id="product-image-file" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    <button type="button" class="btn-upload" onclick="document.getElementById('product-image-file').click()">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh lên
+                    </button>
+                    <p class="upload-hint">Chọn ảnh từ máy tính của bạn</p>
+                  </div>
+                  <div class="image-preview" id="image-preview" style="display: none;">
+                    <img id="preview-img" src="" alt="Preview">
+                    <button type="button" class="btn-remove-image" onclick="removeImage()">
+                      <i class="fa-solid fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                  <label>Đường dẫn ảnh (tự động điền sau khi chọn ảnh) *</label>
+                  <input type="text" id="product-image" placeholder="sản phẩm nồi cơm điện/nồi cơm 1.jpg" required>
+                  <small>Đường dẫn từ thư mục assets/images/ (hoặc để trống nếu dùng ảnh đã tải lên)</small>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Danh mục</label>
+                <select id="product-category">
+                  <option value="Nồi cơm điện">Nồi cơm điện</option>
+                  <option value="Quạt điện">Quạt điện</option>
+                  <option value="Máy lọc nước">Máy lọc nước</option>
+                  <option value="Máy hút bụi">Máy hút bụi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Mô tả sản phẩm *</label>
+                <textarea id="product-description" rows="4" placeholder="Nhập mô tả sản phẩm" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submit-btn">Thêm sản phẩm</button>
+                <button type="button" class="btn-secondary" id="cancel-btn" onclick="cancelEdit()" style="display: none;">Hủy</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Danh sách sản phẩm -->
+          <div class="admin-table-card">
+            <div class="table-header">
+              <h3>Danh sách sản phẩm</h3>
+              <div class="table-search">
+                <input type="text" id="product-search" placeholder="Tìm kiếm sản phẩm...">
+                <i class="fa-solid fa-search"></i>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá</th>
+                    <th>Mô tả</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-body">
+                  <!-- JS render -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý Đơn hàng -->
+      <div id="tab-orders" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-shopping-cart"></i> Quản lý Đơn hàng</h2>
+        </div>
+        <div class="admin-content-wrapper">
+          <div class="admin-table-card">
+            <div class="table-header">
+              <h3>Tất cả đơn hàng</h3>
+              <div class="filter-group">
+                <select id="order-status-filter">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="Đang xử lý">Đang xử lý</option>
+                  <option value="Đã xác nhận">Đã xác nhận</option>
+                  <option value="Đang giao hàng">Đang giao hàng</option>
+                  <option value="Đã giao hàng">Đã giao hàng</option>
+                  <option value="Đã hủy">Đã hủy</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <div id="orders-list">
+                <!-- JS render -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Thanh toán chuyển khoản -->
+      <div id="tab-payments" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-credit-card"></i> Thanh toán chuyển khoản</h2>
+        </div>
+        <div class="admin-content-wrapper">
+          <div class="admin-table-card">
+            <p class="tab-desc">Các đơn thanh toán chuyển khoản đang chờ xác nhận (đã upload minh chứng).</p>
+            <div id="payments-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý Tài khoản -->
+      <div id="tab-users" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-users"></i> Quản lý Tài khoản</h2>
+        </div>
+        <div class="admin-content-wrapper">
+          <div class="admin-table-card">
+            <div class="table-header">
+              <h3>Danh sách tài khoản</h3>
+              <div class="table-search">
+                <input type="text" id="user-search" placeholder="Tìm kiếm tài khoản...">
+                <i class="fa-solid fa-search"></i>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Vai trò</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <!-- JS render -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý Phản hồi -->
+      <div id="tab-feedbacks" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-envelope"></i> Quản lý Phản hồi / Liên hệ</h2>
+        </div>
+        <div class="admin-content-wrapper">
+          <div class="admin-table-card">
+            <div class="table-header">
+              <h3>Danh sách phản hồi từ khách hàng</h3>
+            </div>
+            <div id="feedbacks-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Quản lý Mã giảm giá -->
+      <div id="tab-promotions" class="admin-tab">
+        <div class="admin-tab-header">
+          <h2><i class="fa-solid fa-tag"></i> Quản lý Mã giảm giá</h2>
+          <button class="btn-add" onclick="showAddPromoForm()"><i class="fa-solid fa-plus"></i> Thêm mã giảm giá</button>
+        </div>
+        <div class="admin-content-wrapper">
+          <div id="promo-form-card" class="admin-form-card" style="display:none;">
+            <h3>Thêm mã giảm giá</h3>
+            <form id="addPromoForm">
+              <div class="form-group">
+                <label>Mã *</label>
+                <input type="text" id="promo-code" placeholder="VD: GIAM10" required>
+              </div>
+              <div class="form-group">
+                <label>Mô tả</label>
+                <input type="text" id="promo-description" placeholder="Giảm 10% đơn hàng">
+              </div>
+              <div class="form-group">
+                <label>Loại giảm *</label>
+                <select id="promo-type">
+                  <option value="percent">Theo %</option>
+                  <option value="fixed">Số tiền cố định</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Giá trị *</label>
+                <input type="number" id="promo-value" min="0" step="0.01" placeholder="10 hoặc 50000" required>
+              </div>
+              <div class="form-group">
+                <label>Đơn tối thiểu (VNĐ)</label>
+                <input type="number" id="promo-min" min="0" placeholder="0 = không giới hạn">
+              </div>
+              <div class="form-group">
+                <label>Ngày bắt đầu *</label>
+                <input type="datetime-local" id="promo-start" required>
+              </div>
+              <div class="form-group">
+                <label>Ngày kết thúc *</label>
+                <input type="datetime-local" id="promo-end" required>
+              </div>
+              <div class="form-group">
+                <label>Số lần dùng tối đa</label>
+                <input type="number" id="promo-limit" min="0" placeholder="Để trống = không giới hạn">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Thêm mã</button>
+                <button type="button" class="btn-secondary" onclick="document.getElementById('promo-form-card').style.display='none'">Hủy</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin-table-card">
+            <h3>Danh sách mã giảm giá</h3>
+            <div id="promotions-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal chi tiết tài khoản -->
+  <div id="user-detail-modal" class="user-detail-modal" style="display: none;">
+    <div class="user-detail-overlay" onclick="closeUserDetailModal()"></div>
+    <div class="user-detail-content">
+      <div class="user-detail-header">
+        <h3><i class="fa-solid fa-user"></i> Chi tiết tài khoản</h3>
+        <button type="button" class="user-detail-close" onclick="closeUserDetailModal()" aria-label="Đóng">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div id="user-detail-body" class="user-detail-body">
+        <!-- JS render -->
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/admin.js?v=3.0"></script>
+</body>
+</html>
+
+
+

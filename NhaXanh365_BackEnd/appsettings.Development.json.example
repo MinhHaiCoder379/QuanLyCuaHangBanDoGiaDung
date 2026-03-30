@@ -1,0 +1,21 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=CSDL_NhaXanh365;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True;Encrypt=False"
+  },
+  "Email": {
+    "SenderAddress": "your-email@gmail.com",
+    "SenderName": "NhaXanh365",
+    "SmtpHost": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "UserName": "your-email@gmail.com",
+    "Password": "YOUR_GMAIL_APP_PASSWORD"
+  },
+  "Sms": {
+    "Enabled": false,
+    "SenderPhone": "",
+    "Provider": "esms",
+    "ApiKey": "YOUR_ESMS_API_KEY",
+    "SecretKey": "YOUR_ESMS_SECRET_KEY",
+    "Brandname": "NhaXanh365"
+  }
+}

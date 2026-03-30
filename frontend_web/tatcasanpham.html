@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tất cả sản phẩm - NhaXanh365 | Đồ gia dụng gia đình</title>
+  <meta name="description" content="Xem tất cả sản phẩm đồ gia dụng tại NhaXanh365: nồi cơm điện, quạt, máy lọc nước, tủ lạnh, bếp từ và nhiều hơn nữa." />
+  <link rel="canonical" href="https://nhaxanh365.com/tatcasanpham.html" />
+  <link rel="shortcut icon" href="assets/images/icon nha xanh.png" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span class="brand">NhaXanh365</span>
+      </div>
+      <nav class="menu">
+        <a href="index.html"><i class="fa-solid fa-home"></i> Trang chủ</a>
+        <a href="gioithieu.html"><i class="fa-solid fa-info-circle"></i> Giới thiệu</a>
+        <a href="giohang.html" class="cart-link">
+          <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+          <span id="cart-badge" class="cart-badge">0</span>
+        </a>
+        <a href="donhang.html"><i class="fa-solid fa-receipt"></i> Đơn hàng</a>
+        <a href="lienhe.html"><i class="fa-solid fa-phone"></i> Liên hệ</a>
+        <span id="user-info"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TÌM KIẾM -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm...">
+        <button id="search-btn" class="btn-search">Tìm kiếm</button>
+      </div>
+      
+      <!-- FILTER BY CATEGORY -->
+      <div class="category-filters">
+        <button class="filter-btn active" data-category="all">Tất cả</button>
+        <button class="filter-btn" data-category="Nồi cơm điện">Nồi cơm điện</button>
+        <button class="filter-btn" data-category="Quạt điện">Quạt điện</button>
+        <button class="filter-btn" data-category="Máy lọc nước">Máy lọc nước</button>
+        <div class="filter-btn-wrapper">
+          <button class="filter-btn" data-category="Máy hút bụi">Máy hút bụi</button>
+          <button class="filter-btn-more" id="more-categories-btn" title="Xem thêm danh mục">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="category-dropdown" id="category-dropdown">
+            <div class="dropdown-content">
+              <button class="dropdown-item" data-category="Tủ Lạnh">
+                <i class="fa-solid fa-snowflake"></i> Tủ Lạnh
+              </button>
+              <button class="dropdown-item" data-category="Máy Giặt">
+                <i class="fa-solid fa-tshirt"></i> Máy Giặt
+              </button>
+              <button class="dropdown-item" data-category="Điều Hòa">
+                <i class="fa-solid fa-wind"></i> Điều Hòa
+              </button>
+              <button class="dropdown-item" data-category="TiVi">
+                <i class="fa-solid fa-tv"></i> TiVi
+              </button>
+              <button class="dropdown-item" data-category="Máy Xay Sinh Tố">
+                <i class="fa-solid fa-blender"></i> Máy Xay Sinh Tố
+              </button>
+              <button class="dropdown-item" data-category="Bếp Từ">
+                <i class="fa-solid fa-fire-burner"></i> Bếp Từ
+              </button>
+              <button class="dropdown-item" data-category="Bếp Ga">
+                <i class="fa-solid fa-fire"></i> Bếp Ga
+              </button>
+              <button class="dropdown-item" data-category="Bếp Hồng Ngoại">
+                <i class="fa-solid fa-fire-flame-curved"></i> Bếp Hồng Ngoại
+              </button>
+              <button class="dropdown-item" data-category="Bình Đun Siêu Tốc">
+                <i class="fa-solid fa-kettle"></i> Bình Đun Siêu Tốc
+              </button>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-submenu">
+                <button class="dropdown-item dropdown-submenu-header" data-category="Dụng cụ và đồ dùng gia đình">
+                  <i class="fa-solid fa-boxes-stacked"></i> Dụng cụ và đồ dùng gia đình
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="dropdown-submenu-content">
+                  <button class="dropdown-item sub-item" data-category="Đồ dùng phòng tắm">
+                    <i class="fa-solid fa-bath"></i> Đồ dùng phòng tắm
+                  </button>
+                  <button class="dropdown-item sub-item" data-category="Vật dụng vệ sinh">
+                    <i class="fa-solid fa-broom"></i> Vật dụng vệ sinh
+                  </button>
+                  <button class="dropdown-item sub-item" data-category="Đồ dùng trong nhà">
+                    <i class="fa-solid fa-couch"></i> Đồ dùng trong nhà
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TẤT CẢ SẢN PHẨM -->
+  <section class="products">
+    <div class="products-header">
+      <h2>Tất cả sản phẩm</h2>
+      <p id="product-count" class="product-count">Đang tải...</p>
+    </div>
+    <div class="product-list" id="product-list"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 NhaXanh365 - Website bán đồ gia dụng gia đình</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/api.js?v=3.0"></script>
+  <script src="assets/js/all-products.js?v=3.0"></script>
+</body>
+</html>
+
+
+
+
