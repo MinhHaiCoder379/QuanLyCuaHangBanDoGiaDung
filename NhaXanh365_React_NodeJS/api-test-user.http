@@ -1,0 +1,154 @@
+@baseUrl = http://127.0.0.1:3001
+
+@userEmail = testuser1@example.com
+@userPassword = 123456
+@token = PASTE_USER_TOKEN_HERE
+
+@productId = 1
+@orderId = 1
+
+### Health check
+GET {{baseUrl}}/
+
+### =========================
+### AUTH (user)
+### =========================
+
+### Register user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "{{userEmail}}",
+  "phone": "0900000001",
+  "password": "{{userPassword}}"
+}
+
+### Login user (copy Token -> @token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Me
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Update profile
+PUT {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "Test User Updated"
+}
+
+### Change password
+PUT {{baseUrl}}/api/auth/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{userPassword}}",
+  "newPassword": "1234567"
+}
+
+### =========================
+### CATEGORIES
+### =========================
+
+GET {{baseUrl}}/api/categories
+
+### =========================
+### PRODUCTS + REVIEWS
+### =========================
+
+GET {{baseUrl}}/api/products
+
+GET {{baseUrl}}/api/products?search=may&categoryId=1
+
+GET {{baseUrl}}/api/products/{{productId}}
+
+GET {{baseUrl}}/api/products/{{productId}}/reviews
+
+POST {{baseUrl}}/api/products/{{productId}}/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Sản phẩm tốt, dùng ổn."
+}
+
+### =========================
+### PROMOTIONS (validate)
+### =========================
+
+GET {{baseUrl}}/api/promotions/validate?code=GIAM10&amount=1000000
+
+### =========================
+### FEEDBACKS
+### =========================
+
+POST {{baseUrl}}/api/feedbacks
+Content-Type: application/json
+
+{
+  "name": "Khách test",
+  "email": "khach@example.com",
+  "phone": "0900000002",
+  "message": "Shop phản hồi rất nhanh."
+}
+
+POST {{baseUrl}}/api/feedbacks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Sẽ bị ghi đè bởi user profile",
+  "email": "will-be-overridden@example.com",
+  "phone": "0900000003",
+  "message": "Feedback từ user đã login."
+}
+
+### =========================
+### ORDERS (user)
+### =========================
+
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "phone": "0900000001",
+  "address": "TP.HCM",
+  "paymentMethod": "cod",
+  "promotionCode": "GIAM10",
+  "items": [
+    { "productId": {{productId}}, "quantity": 1 }
+  ]
+}
+
+GET {{baseUrl}}/api/orders/my
+Authorization: Bearer {{token}}
+
+POST {{baseUrl}}/api/orders/{{orderId}}/cancel
+Authorization: Bearer {{token}}
+
+### Upload payment proof (multipart/form-data)
+POST {{baseUrl}}/api/orders/{{orderId}}/upload-proof
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="proof.jpg"
+Content-Type: image/jpeg
+
+< ./proof.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+

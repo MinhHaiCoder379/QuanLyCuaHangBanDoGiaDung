@@ -1,0 +1,22 @@
+/**
+ * MIGRATED STYLES FROM ORIGINAL STATIC SITE
+ * This imports the EXACT CSS from the original frontend_web/assets/css/style.css
+ * NO CSS WAS REWRITTEN - maintaining pixel-perfect UI consistency
+ */
+
+/* IMPORT ORIGINAL STYLESHEET - This contains ALL the styling */
+@import url('/assets/css/style.css');
+
+/* Font Awesome CDN (same as original) */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+/* 
+ * MINIMAL React-specific fixes ONLY
+ * DO NOT add any styling that already exists in style.css
+ */
+
+/* React Router Link compatibility - Links should behave like anchors */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}

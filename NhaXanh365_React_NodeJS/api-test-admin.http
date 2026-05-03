@@ -1,0 +1,112 @@
+@baseUrl = http://localhost:3001
+
+@adminToken = PASTE_ADMIN_TOKEN_HERE
+@adminOrderId = 1
+@adminUserId = 1
+@adminFeedbackId = 1
+
+@productImagePath = ./product.jpg
+
+### Health check
+GET {{baseUrl}}/
+
+### =========================
+### PRODUCTS upload (admin)
+### =========================
+POST {{baseUrl}}/api/uploads/product-image
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="product.jpg"
+Content-Type: image/jpeg
+
+< ./product.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### =========================
+### CATEGORIES
+### (admin không có endpoint riêng trong .NET hiện tại)
+### =========================
+
+### =========================
+### PROMOTIONS (admin)
+### =========================
+GET {{baseUrl}}/api/promotions
+Authorization: Bearer {{adminToken}}
+
+POST {{baseUrl}}/api/promotions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "code": "GIAM20",
+  "description": "Giảm 20% đơn hàng",
+  "discountType": "percent",
+  "discountValue": 20,
+  "minOrderAmount": 500000,
+  "startDate": "2026-03-01T00:00:00.000Z",
+  "endDate": "2027-03-01T00:00:00.000Z",
+  "isActive": true,
+  "usageLimit": 1000
+}
+
+### =========================
+### ADMIN ORDERS
+### =========================
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{adminToken}}
+
+GET {{baseUrl}}/api/admin/orders?status=Đang%20xử%20lý
+Authorization: Bearer {{adminToken}}
+
+PATCH {{baseUrl}}/api/admin/orders/{{adminOrderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "newStatus": "Đã xác nhận"
+}
+
+PATCH {{baseUrl}}/api/admin/orders/{{adminOrderId}}/confirm-payment
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isApproved": true,
+  "note": "Đã kiểm tra ảnh minh chứng."
+}
+
+### =========================
+### ADMIN USERS
+### =========================
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{adminToken}}
+
+GET {{baseUrl}}/api/admin/users/{{adminUserId}}/detail
+Authorization: Bearer {{adminToken}}
+
+DELETE {{baseUrl}}/api/admin/users/{{adminUserId}}
+Authorization: Bearer {{adminToken}}
+
+### =========================
+### ADMIN FEEDBACKS
+### =========================
+GET {{baseUrl}}/api/admin/feedbacks
+Authorization: Bearer {{adminToken}}
+
+PATCH {{baseUrl}}/api/admin/feedbacks/{{adminFeedbackId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isResolved": true,
+  "adminNote": "Đã gọi hỗ trợ khách."
+}
+
+### =========================
+### ADMIN STATS
+### =========================
+GET {{baseUrl}}/api/admin/stats
+Authorization: Bearer {{adminToken}}
+

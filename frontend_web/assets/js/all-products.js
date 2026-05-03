@@ -11,7 +11,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     ApiCategories.getAll()
   ]);
 
-  _allProducts   = prodRes?.ok   ? (prodRes.data   || []) : [];
+  _allProducts = prodRes?.data || [];
   _allCategories = catRes?.ok    ? (catRes.data     || []) : [];
 
   buildCategoryFilters();

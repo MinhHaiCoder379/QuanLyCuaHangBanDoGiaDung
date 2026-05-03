@@ -2,7 +2,7 @@
 // api.js – Trung tâm giao tiếp với NhaXanh365 Back-End API
 // ============================================================
 
-const API_BASE = "https://localhost:7079/api"; // Đổi lại nếu port khác
+const API_BASE = "http://localhost:3001/api"; // Đổi lại nếu port khác
 const API_BASE_URL = API_BASE.replace(/\/api\/?$/, ""); // Gốc backend (để dùng cho link uploads)
 
 // ─── Dọn dẹp dữ liệu cũ (localStorage từ hệ thống cũ) ───────

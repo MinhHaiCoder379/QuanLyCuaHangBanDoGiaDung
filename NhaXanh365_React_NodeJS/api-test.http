@@ -1,0 +1,276 @@
+@baseUrl = http://localhost:3001
+@userEmail = testuser1@example.com
+@userPassword = 123456
+@adminEmail = tienichnhaxanh365@gmail.com
+@adminPassword = tienichnhaxanh365
+@token = PASTE_USER_TOKEN_HERE
+@adminToken = PASTE_ADMIN_TOKEN_HERE
+@productId = 1
+@orderId = 1
+@feedbackId = 1
+@userId = 1
+
+### Health check
+GET {{baseUrl}}/
+
+### =========================
+### AUTH
+### =========================
+
+### Register user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "{{userEmail}}",
+  "phone": "0900000001",
+  "password": "{{userPassword}}"
+}
+
+### Login user (copy Token from response -> @token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Login admin (copy Token from response -> @adminToken)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Auth me
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Update profile
+PUT {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "Test User Updated"
+}
+
+### Change password
+PUT {{baseUrl}}/api/auth/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{userPassword}}",
+  "newPassword": "1234567"
+}
+
+### =========================
+### CATEGORIES
+### =========================
+
+### Get categories
+GET {{baseUrl}}/api/categories
+
+### =========================
+### PRODUCTS + REVIEWS
+### =========================
+
+### Get products
+GET {{baseUrl}}/api/products
+
+### Get products with search/category
+GET {{baseUrl}}/api/products?search=may&categoryId=1
+
+### Get product by id
+GET {{baseUrl}}/api/products/{{productId}}
+
+### Get product reviews
+GET {{baseUrl}}/api/products/{{productId}}/reviews
+
+### Create/update review (requires user token)
+POST {{baseUrl}}/api/products/{{productId}}/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Sản phẩm tốt, dùng ổn."
+}
+
+### =========================
+### PROMOTIONS
+### =========================
+
+### Validate promotion
+GET {{baseUrl}}/api/promotions/validate?code=GIAM10&amount=1000000
+
+### Admin - list promotions
+GET {{baseUrl}}/api/promotions
+Authorization: Bearer {{adminToken}}
+
+### Admin - create promotion
+POST {{baseUrl}}/api/promotions
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "code": "GIAM15",
+  "description": "Giảm 15% đơn hàng",
+  "discountType": "percent",
+  "discountValue": 15,
+  "minOrderAmount": 500000,
+  "startDate": "2026-03-01T00:00:00.000Z",
+  "endDate": "2027-03-01T00:00:00.000Z",
+  "isActive": true,
+  "usageLimit": 1000
+}
+
+### =========================
+### FEEDBACKS
+### =========================
+
+### Create feedback (anonymous)
+POST {{baseUrl}}/api/feedbacks
+Content-Type: application/json
+
+{
+  "name": "Khách test",
+  "email": "khach@example.com",
+  "phone": "0900000002",
+  "message": "Shop phản hồi rất nhanh."
+}
+
+### Create feedback (logged-in user)
+POST {{baseUrl}}/api/feedbacks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Sẽ bị ghi đè bởi user profile",
+  "email": "will-be-overridden@example.com",
+  "phone": "0900000003",
+  "message": "Feedback từ user đã login."
+}
+
+### =========================
+### ORDERS (USER)
+### =========================
+
+### Create order (COD)
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "phone": "0900000001",
+  "address": "TP.HCM",
+  "paymentMethod": "cod",
+  "promotionCode": "GIAM10",
+  "items": [
+    { "productId": 1, "quantity": 1 }
+  ]
+}
+
+### Get my orders
+GET {{baseUrl}}/api/orders/my
+Authorization: Bearer {{token}}
+
+### Cancel order
+POST {{baseUrl}}/api/orders/{{orderId}}/cancel
+Authorization: Bearer {{token}}
+
+### Upload payment proof (multipart/form-data)
+POST {{baseUrl}}/api/orders/{{orderId}}/upload-proof
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="proof.jpg"
+Content-Type: image/jpeg
+
+< ./proof.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### =========================
+### UPLOADS (ADMIN)
+### =========================
+
+### Upload product image (admin)
+POST {{baseUrl}}/api/uploads/product-image
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="product.jpg"
+Content-Type: image/jpeg
+
+< ./product.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### =========================
+### ADMIN
+### =========================
+
+### Admin - list orders
+GET {{baseUrl}}/api/admin/orders
+Authorization: Bearer {{adminToken}}
+
+### Admin - list orders by status
+GET {{baseUrl}}/api/admin/orders?status=Đang%20xử%20lý
+Authorization: Bearer {{adminToken}}
+
+### Admin - update order status
+PATCH {{baseUrl}}/api/admin/orders/{{orderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "newStatus": "Đã xác nhận"
+}
+
+### Admin - confirm payment
+PATCH {{baseUrl}}/api/admin/orders/{{orderId}}/confirm-payment
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isApproved": true,
+  "note": "Đã kiểm tra ảnh minh chứng."
+}
+
+### Admin - list users
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{adminToken}}
+
+### Admin - user detail
+GET {{baseUrl}}/api/admin/users/{{userId}}/detail
+Authorization: Bearer {{adminToken}}
+
+### Admin - delete user
+DELETE {{baseUrl}}/api/admin/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+
+### Admin - list feedbacks
+GET {{baseUrl}}/api/admin/feedbacks
+Authorization: Bearer {{adminToken}}
+
+### Admin - update feedback
+PATCH {{baseUrl}}/api/admin/feedbacks/{{feedbackId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isResolved": true,
+  "adminNote": "Đã gọi hỗ trợ khách."
+}
+
+### Admin - dashboard stats
+GET {{baseUrl}}/api/admin/stats
+Authorization: Bearer {{adminToken}}
+
